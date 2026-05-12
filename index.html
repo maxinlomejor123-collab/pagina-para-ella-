@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Devoción Visceral</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            background: black;
+            color: #ff0000;
+            font-family: 'Metal Mania', cursive;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            cursor: crosshair;
+            /* Fondo de manos oscuras con viñeta pesada */
+            background-image: radial-gradient(circle, transparent 10%, black 85%), 
+                              url('https://unsplash.com');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .vignette {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            box-shadow: inset 0 0 150px 50px black;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .contenedor-poema {
+            z-index: 10;
+            width: 85%;
+            max-width: 800px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.85);
+            padding: 40px;
+            border: 1px solid #600;
+            box-shadow: 0 0 40px #8a0303;
+            border-radius: 10px;
+        }
+
+        #texto-poema {
+            font-size: 1.6rem;
+            line-height: 1.5;
+            text-shadow: 2px 2px 8px black;
+            font-family: 'Nosifer', cursive;
+            color: #b30000;
+            white-space: pre-wrap;
+        }
+
+        .gota {
+            position: absolute;
+            background: #8a0303;
+            width: 3px;
+            height: 20px;
+            border-radius: 50%;
+            opacity: 0.7;
+            z-index: 1;
+            animation: caer linear forwards;
+        }
+
+        @keyframes caer {
+            to { transform: translateY(110vh); }
+        }
+
+        /* Mancha de sangre al hacer clic */
+        .mancha {
+            position: absolute;
+            background: radial-gradient(circle, #8a0303 10%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 2;
+            transform: scale(0);
+            animation: expandir 0.5s ease-out forwards;
+        }
+
+        @keyframes expandir {
+            to { transform: scale(4); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="vignette"></div>
+    <div class="contenedor-poema">
+        <div id="texto-poema"></div>
+    </div>
+
+    <script>
+        // EL POEMA YA ESTÁ AQUÍ AGREGADO
+        const poema = `No me basta tu nombre, quiero el calcio de tus huesos,
+astillar tu resistencia con el filo de mis besos.
+Quiero abrirte los costados, hurgar en tu anatomía,
+y que mi hambre sea el mapa de tu dulce agonía.
+
+Te amo con la rabia del que muere de ayuno,
+buscando en tus entrañas un refugio oportuno.
+Quiero morder tu aorta, beberme tu latido,
+que tu pulso y mi lengua compartan el nido.
+
+Eres mi hostia de carne, mi banquete de nervios,
+te devoro en silencio, sin ritos soberbios.
+Arrancarte los ojos para que veas por los míos,
+y saciar con tu linfa mis eternos hastíos.
+
+Que mi estómago sea tu tumba sagrada,
+donde duermas por siempre, de mi ser empapada.
+No es morir, es fundirse; es un amor de fiera:
+que solo queda el rastro de nuestra dentellada entera.
+
+Al final, cuando el plato sea un hueso vacío,
+sabrás que eres yo, y que ya nada es frío.
+Porque amarte, mi vida, es matarte un momento,
+para que seas mi sangre, mi luz y mi aliento.`;
+
+        let i = 0;
+        const target = document.getElementById("texto-poema");
+
+        function escribir() {
+            if (i < poema.length) {
+                target.innerHTML += poema.charAt(i);
+                i++;
+                // Velocidad de escritura
+                setTimeout(escribir, 70);
+            }
+        }
+
+        // Inicia el efecto de escritura
+        window.onload = escribir;
+
+        // Gotas de sangre infinitas
+        setInterval(() => {
+            const gota = document.createElement("div");
+            gota.classList.add("gota");
+            gota.style.left = Math.random() * 100 + "vw";
+            gota.style.top = "-50px";
+            const duracion = Math.random() * 2 + 2;
+            gota.style.animationDuration = duracion + "s";
+            document.body.appendChild(gota);
+            setTimeout(() => gota.remove(), duracion * 1000);
+        }, 150);
+
+        // Click para salpicar sangre
+        document.addEventListener('mousedown', (e) => {
+            const mancha = document.createElement("div");
+            mancha.classList.add("mancha");
+            const tamaño = Math.random() * 50 + 50;
+            mancha.style.width = tamaño + "px";
+            mancha.style.height = tamaño + "px";
+            mancha.style.left = (e.pageX - tamaño/2) + "px";
+            mancha.style.top = (e.pageY - tamaño/2) + "px";
+            document.body.appendChild(mancha);
+            setTimeout(() => mancha.remove(), 500);
+        });
+    </script>
+</body>
+</html>
